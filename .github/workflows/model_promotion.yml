@@ -1,0 +1,73 @@
+name: MLOps Model Promotion — Dev to Prod
+
+on:
+  # Trigger manually from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      model_package_arn:
+        description: 'SageMaker Model Package ARN to promote'
+        required: true
+        type: string
+      deploy_to_endpoint:
+        description: 'Deploy to Prod endpoint after promotion?'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+  # Trigger automatically when model approved in Dev registry
+  repository_dispatch:
+    types: [model-approved]
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ACCOUNT_ID: 877969058937
+
+jobs:
+  promote-model:
+    name: Promote Model to Production
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── Step 1: Checkout code ────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # ── Step 2: Set up Python ────────────────────────────
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      # ── Step 3: Install dependencies ─────────────────────
+      - name: Install dependencies
+        run: |
+          pip install boto3 sagemaker
+
+      # ── Step 4: Configure AWS credentials ────────────────
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # ── Step 5: Run promotion script ─────────────────────
+      - name: Promote model to Production
+        run: |
+          python pipeline/promote_model.py
+        env:
+          MODEL_PACKAGE_ARN: ${{ github.event.inputs.model_package_arn || github.event.client_payload.model_package_arn }}
+          DEPLOY_TO_ENDPOINT: ${{ github.event.inputs.deploy_to_endpoint || 'false' }}
+          AWS_ACCOUNT_ID: ${{ env.AWS_ACCOUNT_ID }}
+          AWS_REGION: ${{ env.AWS_REGION }}
+
+      # ── Step 6: Notify success ───────────────────────────
+      - name: Print promotion summary
+        run: |
+          echo " Model promotion complete!"
+          echo "Model ARN: ${{ github.event.inputs.model_package_arn }}"
+          echo "Region: ${{ env.AWS_REGION }}"
