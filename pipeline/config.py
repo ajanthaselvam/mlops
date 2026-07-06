@@ -1,20 +1,20 @@
 # ── AWS Account ────────────────────────────────────────────
-AWS_ACCOUNT_ID  = "XXXXXXXX"
+AWS_ACCOUNT_ID  = "877969058937"
 AWS_REGION      = "us-east-1"
 
 # ── IAM ────────────────────────────────────────────────────
 SAGEMAKER_ROLE_ARN = "arn:aws:iam::{AWS_ACCOUNT_ID}:role/AmazonSageMaker-ExecutionRole-mlops-aj"
 
 # ── S3 Buckets ─────────────────────────────────────────────
-ARTIFACT_BUCKET    = "aj-mlops-dev-model-artifacts-{AWS_ACCOUNT_ID}-us-east-1-an"
-MONITOR_BUCKET     = "aj-mlops-dev-model-artifacts-{AWS_ACCOUNT_ID}-us-east-1-an"
-BATCH_BUCKET       = "aj-mlops-dev-model-monitor-{AWS_ACCOUNT_ID}-us-east-1-an"
-DATA_BUCKET        = "aj-mlops-dev-snowflake-data-copy-{AWS_ACCOUNT_ID}-us-east-1-an"
+ARTIFACT_BUCKET    = "aj-mlops-dev-model-artifacts-877969058937-us-east-1-an"
+MONITOR_BUCKET     = "aj-mlops-dev-model-artifacts-877969058937-us-east-1-an"
+BATCH_BUCKET       = "aj-mlops-dev-model-monitor-877969058937-us-east-1-an"
+DATA_BUCKET        = "aj-mlops-dev-snowflake-data-copy-877969058937-us-east-1-an"
 
 # ── Production resources (same account, different names) ───
-PROD_ARTIFACT_BUCKET  = "aj-mlops-prod-model-artifacts-{AWS_ACCOUNT_ID}-us-east-1"
-PROD_BATCH_BUCKET     = "aj-mlops-prod-batch-transform-pred-{AWS_ACCOUNT_ID}-us-east-1"
-PROD_CAPTURE_BUCKET   = "aj-mlops-prod-data-capture-{AWS_ACCOUNT_ID}-us-east-1"
+PROD_ARTIFACT_BUCKET  = "aj-mlops-prod-model-artifacts-877969058937-us-east-1"
+PROD_BATCH_BUCKET     = "aj-mlops-prod-batch-transform-pred-877969058937-us-east-1"
+PROD_CAPTURE_BUCKET   = "aj-mlops-prod-data-capture-877969058937-us-east-1"
 PROD_ECR_REPO         = "aj-mlops-prod-sagemaker-pipeline-inf"
 PROD_MODEL_REGISTRY   = "aj-mlops-prod-model-registry"
 PROD_ENDPOINT_NAME    = "ltv-model-endpoint-prod"
